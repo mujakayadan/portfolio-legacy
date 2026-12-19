@@ -18,11 +18,8 @@ const splitSummary = (summary: string): string[] =>
 
 const buildAboutBullets = (content: YarbaPortfolioContent): AboutBullet[] => {
   const bullets: AboutBullet[] = [];
-  const career = content.career_summary ?? content.careerSummary;
-  const defaultSummary = career?.default_summary ?? career?.defaultSummary ?? "";
-  const lifeStory = content.life_story ?? content.lifeStory;
-  const summaryParts = splitSummary(defaultSummary);
-  const lifeStoryParts = lifeStory ? splitSummary(lifeStory) : [];
+  const summaryParts = splitSummary(content.career_summary?.default_summary ?? "");
+  const lifeStoryParts = content.life_story ? splitSummary(content.life_story) : [];
 
   [...summaryParts, ...lifeStoryParts].forEach((text, index) => {
     bullets.push({
@@ -52,34 +49,28 @@ const firstName = (fullName: string | null | undefined): string => {
 };
 
 export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData => {
-  const rawFullName = content.personal?.full_name ?? content.personal?.fullName;
-  const fullName = rawFullName?.trim() || "Portfolio";
-  const career = content.career_summary ?? content.careerSummary;
-  const jobTitles = career?.job_titles ?? career?.jobTitles ?? [];
-  const defaultJobTitle = career?.default_job_title ?? career?.defaultJobTitle;
+  const fullName = content.personal.full_name?.trim() || "Portfolio";
+  const jobTitles = content.career_summary?.job_titles ?? [];
+  const defaultJobTitle = content.career_summary?.default_job_title;
   const typedItems =
     jobTitles.length > 0 ? jobTitles : defaultJobTitle ? [defaultJobTitle] : ["Professional"];
-  const profilePic = content.personal?.profile_picture_url ?? content.personal?.profilePictureUrl;
-  const workExperience = content.work_experience ?? content.workExperience ?? [];
 
   return {
-    displayName: firstName(rawFullName),
+    displayName: firstName(content.personal.full_name),
     fullName,
     typedItems,
-    profilePictureUrl: profilePic || DEFAULT_PROFILE_PICTURE,
-    email: content.personal?.email ?? null,
-    linkedin: content.personal?.linkedin ?? null,
-    github: content.personal?.github ?? null,
-    phone: content.personal?.phone ?? null,
+    profilePictureUrl: content.personal.profile_picture_url || DEFAULT_PROFILE_PICTURE,
+    email: content.personal.email,
+    linkedin: content.personal.linkedin,
+    github: content.personal.github,
+    phone: content.personal.phone,
     aboutBullets: buildAboutBullets(content),
     education: (content.education ?? []).map((edu) => {
-      const degreeType = edu.degree_type ?? edu.degreeType ?? "";
-      const universityName = edu.university_name ?? edu.universityName ?? "";
-      const title = [degreeType, edu.degree].filter(Boolean).join(" ").trim() || "Education";
+      const title = [edu.degree_type, edu.degree].filter(Boolean).join(" ").trim() || "Education";
       return {
         title,
-        company_name: universityName,
-        icon: getCompanyIcon(universityName),
+        company_name: edu.university_name,
+        icon: getCompanyIcon(edu.university_name),
         iconBg: "#fff",
         date: edu.time,
         location: edu.location,
@@ -88,8 +79,8 @@ export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData
         points: edu.transcript ?? [],
       };
     }),
-    experiences: workExperience.map((exp) => ({
-      title: exp.job_title ?? exp.jobTitle ?? "",
+    experiences: (content.work_experience ?? []).map((exp) => ({
+      title: exp.job_title,
       company_name: exp.company,
       icon: getCompanyIcon(exp.company),
       iconBg: "#fff",
@@ -99,17 +90,14 @@ export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData
       description: exp.responsibilities?.[0] ?? "",
       points: exp.responsibilities ?? [],
     })),
-    projects: (content.projects ?? []).map((project) => {
-      const bulletPoints = project.bullet_points ?? project.bulletPoints ?? [];
-      return {
-        name: project.name,
-        description: bulletPoints.join(" "),
-        tags: getProjectTags(project.name, bulletPoints),
-        image: getProjectImage(project.name),
-        live_project_link: project.link ?? undefined,
-        source_code_link: project.link ?? undefined,
-      };
-    }),
+    projects: (content.projects ?? []).map((project) => ({
+      name: project.name,
+      description: (project.bullet_points ?? []).join(" "),
+      tags: getProjectTags(project.name, project.bullet_points ?? []),
+      image: getProjectImage(project.name),
+      live_project_link: project.link ?? undefined,
+      source_code_link: project.link ?? undefined,
+    })),
     awards: (content.awards ?? []).map((award) => ({
       title: award.name,
       type: "Award",
