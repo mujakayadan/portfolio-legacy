@@ -10,53 +10,89 @@ export const mockYarbaPortfolioContent: YarbaPortfolioContent = {
     website: "https://mujakayadan.com",
     profile_picture_url: null,
   },
-  career_summary: {
-    job_titles: ["Software Engineer", "Machine Learning Engineer"],
-    default_job_title: "Software Engineer",
-    default_summary:
-      "I'm a Software Engineer with experience in software development, machine learning, and computer vision.",
-    years_of_experience: "4+",
-  },
   life_story: null,
-  work_experience: [
+  sections: [
     {
-      job_title: "AI/ML Engineer",
-      company: "Tesla Inc.",
-      location: "Palo Alto, CA",
-      time: "Aug 2025 - Present",
-      responsibilities: ["Building perception systems for in-cabin driver monitoring."],
+      id: "summary-1",
+      title: "Career Summary",
+      layout: "summary",
+      order: 0,
+      enabled: true,
+      text: "I'm a Software Engineer with experience in software development, machine learning, and computer vision.",
+    },
+    {
+      id: "exp-1",
+      title: "Work Experience",
+      layout: "timeline",
+      order: 1,
+      enabled: true,
+      entries: [
+        {
+          title: "AI/ML Engineer",
+          subtitle: "Tesla Inc.",
+          location: "Palo Alto, CA",
+          period: "Aug 2025 - Present",
+          bullets: ["Building perception systems for in-cabin driver monitoring."],
+        },
+      ],
+    },
+    {
+      id: "edu-1",
+      title: "Education",
+      layout: "timeline",
+      order: 2,
+      enabled: true,
+      entries: [
+        {
+          title: "Master's Degree in Computer Science",
+          subtitle: "Maharishi International University",
+          period: "2023 - 2025",
+          location: "Iowa, USA",
+          meta: "GPA: 3.83",
+          bullets: ["Machine Learning", "Cloud Computing"],
+        },
+      ],
+    },
+    {
+      id: "skills-1",
+      title: "Skills",
+      layout: "grouped_tags",
+      order: 3,
+      enabled: true,
+      groups: [
+        {
+          label: "programming_languages",
+          tags: ["Python", "Java", "C++"],
+        },
+      ],
+    },
+    {
+      id: "proj-1",
+      title: "Projects",
+      layout: "bullets",
+      order: 4,
+      enabled: true,
+      entries: [
+        {
+          title: "Yet Another Resume Builder App (YARBA)",
+          bullets: ["FastAPI backend with MongoDB and React frontend."],
+          period: "2024",
+          url: "https://www.yarba.app/",
+        },
+      ],
+    },
+    {
+      id: "award-1",
+      title: "Awards",
+      layout: "bullets",
+      order: 5,
+      enabled: true,
+      entries: [
+        {
+          title: "Chess Championship",
+          description: "Regional chess championship winner.",
+        },
+      ],
     },
   ],
-  education: [
-    {
-      degree_type: "Master's Degree in",
-      degree: "Computer Science",
-      university_name: "Maharishi International University",
-      time: "2023 - 2025",
-      location: "Iowa, USA",
-      gpa: "3.83",
-      transcript: ["Machine Learning", "Cloud Computing"],
-    },
-  ],
-  skills: [
-    {
-      category: "programming_languages",
-      skills: ["Python", "Java", "C++"],
-    },
-  ],
-  projects: [
-    {
-      name: "Yet Another Resume Builder App (YARBA)",
-      bullet_points: ["FastAPI backend with MongoDB and React frontend."],
-      date: "2024",
-      link: "https://www.yarba.app/",
-    },
-  ],
-  awards: [
-    {
-      name: "Chess Championship",
-      explanation: "Regional chess championship winner.",
-    },
-  ],
-  publications: [],
 };

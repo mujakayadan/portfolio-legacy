@@ -8,63 +8,40 @@ export interface YarbaPersonalInfo {
   profile_picture_url: string | null;
 }
 
-export interface YarbaCareerSummary {
-  job_titles: string[];
-  default_job_title: string;
-  default_summary: string;
-  years_of_experience: string;
+export type YarbaSectionLayout = "summary" | "grouped_tags" | "timeline" | "bullets";
+
+export interface YarbaTagGroup {
+  label: string;
+  tags: string[];
 }
 
-export interface YarbaWorkExperience {
-  job_title: string;
-  company: string;
-  location: string;
-  time: string;
-  responsibilities: string[];
+export interface YarbaSectionEntry {
+  title: string;
+  subtitle?: string;
+  location?: string;
+  period?: string;
+  start_date?: string | null;
+  end_date?: string | null;
+  current?: boolean;
+  url?: string | null;
+  meta?: string;
+  description?: string;
+  bullets?: string[];
 }
 
-export interface YarbaEducation {
-  degree_type: string;
-  degree: string;
-  university_name: string;
-  time: string;
-  location: string;
-  gpa: string;
-  transcript: string[];
-}
-
-export interface YarbaSkillCategory {
-  category: string;
-  skills: string[];
-}
-
-export interface YarbaProject {
-  name: string;
-  bullet_points: string[];
-  date: string;
-  link: string | null;
-}
-
-export interface YarbaAward {
-  name: string;
-  explanation: string;
-}
-
-export interface YarbaPublication {
-  name: string;
-  publisher: string;
-  link: string;
-  time: string;
+export interface YarbaPortfolioSection {
+  id: string;
+  title: string;
+  layout: YarbaSectionLayout;
+  order?: number;
+  enabled?: boolean;
+  text?: string;
+  groups?: YarbaTagGroup[];
+  entries?: YarbaSectionEntry[];
 }
 
 export interface YarbaPortfolioContent {
   personal: YarbaPersonalInfo;
-  career_summary?: YarbaCareerSummary | null;
   life_story: string | null;
-  work_experience: YarbaWorkExperience[];
-  education: YarbaEducation[];
-  skills: YarbaSkillCategory[];
-  projects: YarbaProject[];
-  awards: YarbaAward[];
-  publications: YarbaPublication[];
+  sections: YarbaPortfolioSection[];
 }
