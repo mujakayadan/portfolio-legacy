@@ -1,22 +1,29 @@
 export interface YarbaPersonalInfo {
-  fullName: string | null;
+  fullName?: string | null;
+  full_name?: string | null;
   email: string | null;
   phone: string | null;
   linkedin: string | null;
   github: string | null;
   website: string | null;
   profilePictureUrl?: string | null;
+  profile_picture_url?: string | null;
 }
 
 export interface YarbaCareerSummary {
-  jobTitles: string[];
-  defaultJobTitle: string;
-  defaultSummary: string;
-  yearsOfExperience: string;
+  jobTitles?: string[];
+  job_titles?: string[];
+  defaultJobTitle?: string;
+  default_job_title?: string;
+  defaultSummary?: string;
+  default_summary?: string;
+  yearsOfExperience?: string;
+  years_of_experience?: string;
 }
 
 export interface YarbaWorkExperience {
-  jobTitle: string;
+  jobTitle?: string;
+  job_title?: string;
   company: string;
   location: string;
   time: string;
@@ -24,9 +31,11 @@ export interface YarbaWorkExperience {
 }
 
 export interface YarbaEducation {
-  degreeType: string;
+  degreeType?: string;
+  degree_type?: string;
   degree: string;
-  universityName: string;
+  universityName?: string;
+  university_name?: string;
   time: string;
   location: string;
   gpa: string;
@@ -40,7 +49,8 @@ export interface YarbaSkillCategory {
 
 export interface YarbaProject {
   name: string;
-  bulletPoints: string[];
+  bulletPoints?: string[];
+  bullet_points?: string[];
   date: string;
   link: string | null;
 }
@@ -58,13 +68,16 @@ export interface YarbaPublication {
 }
 
 export interface YarbaPortfolioContent {
-  personal: YarbaPersonalInfo;
-  careerSummary: YarbaCareerSummary;
-  lifeStory: string | null;
-  workExperience: YarbaWorkExperience[];
-  education: YarbaEducation[];
-  skills: YarbaSkillCategory[];
-  projects: YarbaProject[];
-  awards: YarbaAward[];
-  publications: YarbaPublication[];
+  personal?: YarbaPersonalInfo;
+  careerSummary?: YarbaCareerSummary;
+  career_summary?: YarbaCareerSummary;
+  lifeStory?: string | null;
+  life_story?: string | null;
+  workExperience?: YarbaWorkExperience[];
+  work_experience?: YarbaWorkExperience[];
+  education?: YarbaEducation[];
+  skills?: YarbaSkillCategory[];
+  projects?: YarbaProject[];
+  awards?: YarbaAward[];
+  publications?: YarbaPublication[];
 }

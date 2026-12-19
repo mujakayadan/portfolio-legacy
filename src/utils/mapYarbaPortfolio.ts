@@ -18,8 +18,11 @@ const splitSummary = (summary: string): string[] =>
 
 const buildAboutBullets = (content: YarbaPortfolioContent): AboutBullet[] => {
   const bullets: AboutBullet[] = [];
-  const summaryParts = splitSummary(content.careerSummary?.defaultSummary ?? "");
-  const lifeStoryParts = content.lifeStory ? splitSummary(content.lifeStory) : [];
+  const career = content.career_summary ?? content.careerSummary;
+  const defaultSummary = career?.default_summary ?? career?.defaultSummary ?? "";
+  const lifeStory = content.life_story ?? content.lifeStory;
+  const summaryParts = splitSummary(defaultSummary);
+  const lifeStoryParts = lifeStory ? splitSummary(lifeStory) : [];
 
   [...summaryParts, ...lifeStoryParts].forEach((text, index) => {
     bullets.push({
@@ -49,28 +52,34 @@ const firstName = (fullName: string | null | undefined): string => {
 };
 
 export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData => {
-  const fullName = content.personal?.fullName?.trim() || "Portfolio";
-  const jobTitles = content.careerSummary?.jobTitles ?? [];
-  const defaultJobTitle = content.careerSummary?.defaultJobTitle;
+  const rawFullName = content.personal?.full_name ?? content.personal?.fullName;
+  const fullName = rawFullName?.trim() || "Portfolio";
+  const career = content.career_summary ?? content.careerSummary;
+  const jobTitles = career?.job_titles ?? career?.jobTitles ?? [];
+  const defaultJobTitle = career?.default_job_title ?? career?.defaultJobTitle;
   const typedItems =
     jobTitles.length > 0 ? jobTitles : defaultJobTitle ? [defaultJobTitle] : ["Professional"];
+  const profilePic = content.personal?.profile_picture_url ?? content.personal?.profilePictureUrl;
+  const workExperience = content.work_experience ?? content.workExperience ?? [];
 
   return {
-    displayName: firstName(content.personal?.fullName),
+    displayName: firstName(rawFullName),
     fullName,
     typedItems,
-    profilePictureUrl: content.personal?.profilePictureUrl || DEFAULT_PROFILE_PICTURE,
+    profilePictureUrl: profilePic || DEFAULT_PROFILE_PICTURE,
     email: content.personal?.email ?? null,
     linkedin: content.personal?.linkedin ?? null,
     github: content.personal?.github ?? null,
     phone: content.personal?.phone ?? null,
     aboutBullets: buildAboutBullets(content),
     education: (content.education ?? []).map((edu) => {
-      const title = [edu.degreeType, edu.degree].filter(Boolean).join(" ").trim() || "Education";
+      const degreeType = edu.degree_type ?? edu.degreeType ?? "";
+      const universityName = edu.university_name ?? edu.universityName ?? "";
+      const title = [degreeType, edu.degree].filter(Boolean).join(" ").trim() || "Education";
       return {
         title,
-        company_name: edu.universityName,
-        icon: getCompanyIcon(edu.universityName),
+        company_name: universityName,
+        icon: getCompanyIcon(universityName),
         iconBg: "#fff",
         date: edu.time,
         location: edu.location,
@@ -79,8 +88,8 @@ export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData
         points: edu.transcript ?? [],
       };
     }),
-    experiences: (content.workExperience ?? []).map((exp) => ({
-      title: exp.jobTitle,
+    experiences: workExperience.map((exp) => ({
+      title: exp.job_title ?? exp.jobTitle ?? "",
       company_name: exp.company,
       icon: getCompanyIcon(exp.company),
       iconBg: "#fff",
@@ -91,7 +100,7 @@ export const mapYarbaPortfolio = (content: YarbaPortfolioContent): PortfolioData
       points: exp.responsibilities ?? [],
     })),
     projects: (content.projects ?? []).map((project) => {
-      const bulletPoints = project.bulletPoints ?? [];
+      const bulletPoints = project.bullet_points ?? project.bulletPoints ?? [];
       return {
         name: project.name,
         description: bulletPoints.join(" "),
