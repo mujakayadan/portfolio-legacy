@@ -16,4 +16,14 @@ describe("mapYarbaPortfolio", () => {
     expect(mapped.awards).toHaveLength(1);
     expect(mapped.aboutBullets.length).toBeGreaterThan(0);
   });
+
+  it("handles omitted career_summary without throwing", () => {
+    const mapped = mapYarbaPortfolio({
+      ...mockYarbaPortfolioContent,
+      career_summary: undefined,
+    });
+
+    expect(mapped.fullName).toBe("Muja Kayadan");
+    expect(mapped.typedItems).toEqual(["Professional"]);
+  });
 });
